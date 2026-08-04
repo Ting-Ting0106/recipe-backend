@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Recipe } from './recipe.interface';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
+import { UpdateRecipeDto } from './dto/update-recipe.dto';
 
 @Injectable()
 export class RecipeService {
@@ -31,5 +32,22 @@ export class RecipeService {
         this.recipes.push(newRecipe);
 
         return newRecipe;
+    }
+
+    updateRecipe(id: number, updateRecipeDto: UpdateRecipeDto): Recipe {
+        const recipeIndex = this.recipes.findIndex(recipe => recipe.id === id);
+
+        if (recipeIndex === -1) {
+            throw new NotFoundException(`Recipe with id ${id} not found`);
+        }
+
+        const updatedRecipe: Recipe = {
+            id,
+            title: updateRecipeDto.title,
+            description: updateRecipeDto.description
+        }
+
+        this.recipes[recipeIndex] = updatedRecipe;
+        return updatedRecipe;
     }
 }

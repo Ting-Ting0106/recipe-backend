@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Logger, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Logger, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { RecipeService } from './recipe.service';
 import type { Recipe } from './recipe.interface';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
+import { UpdateRecipeDto } from './dto/update-recipe.dto';
 
 @Controller('recipes')
 export class RecipeController {
@@ -25,5 +26,14 @@ export class RecipeController {
     createRecipe(@Body() createRecipe: CreateRecipeDto): Recipe {
         this.logger.log(`createRecipe: ${JSON.stringify(createRecipe)}`);
         return this.recipeService.createRecipe(createRecipe);
+    }
+
+    @Put(':id')
+    updateRecipe(
+        @Param('id', ParseIntPipe) id: number,
+        @Body() updateRecipe: UpdateRecipeDto,
+    ): Recipe {
+        this.logger.log(`updateRecipe: ${id}, ${JSON.stringify(updateRecipe)}`);
+        return this.recipeService.updateRecipe(id, updateRecipe);
     }
 }
