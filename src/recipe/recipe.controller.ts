@@ -31,9 +31,9 @@ export class RecipeController {
     @Put(':id')
     updateRecipe(
         @Param('id', ParseIntPipe) id: number,
-        @Body() updateRecipe: UpdateRecipeDto,
+        @Body() updateRecipeDto: UpdateRecipeDto,
     ): Recipe {
-        this.logger.log(`updateRecipe: ${id}, ${JSON.stringify(updateRecipe)}`);
-        return this.recipeService.updateRecipe(id, updateRecipe);
+        this.logger.log(`updateRecipe: ${id}, ${JSON.stringify(updateRecipeDto)}`);
+        return this.recipeService.updateRecipe(id, updateRecipeDto);
     }
 }

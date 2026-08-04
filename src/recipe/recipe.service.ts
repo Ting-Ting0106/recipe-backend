@@ -45,7 +45,7 @@ export class RecipeService {
             id,
             title: updateRecipeDto.title,
             description: updateRecipeDto.description
-        }
+        };
 
         this.recipes[recipeIndex] = updatedRecipe;
         return updatedRecipe;
