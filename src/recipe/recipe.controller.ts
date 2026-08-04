@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Logger, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, Logger, Param, ParseIntPipe, Post, Put, Delete } from '@nestjs/common';
 import { RecipeService } from './recipe.service';
 import type { Recipe } from './recipe.interface';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
@@ -35,5 +35,11 @@ export class RecipeController {
     ): Recipe {
         this.logger.log(`updateRecipe: ${id}, ${JSON.stringify(updateRecipeDto)}`);
         return this.recipeService.updateRecipe(id, updateRecipeDto);
+    }
+
+    @Delete(':id')
+    deleteRecipe(@Param('id', ParseIntPipe) id: number): Recipe {
+        this.logger.log(`deleteRecipe: ${id}`);
+        return this.recipeService.deleteRecipe(id);
     }
 }

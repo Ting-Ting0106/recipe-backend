@@ -50,4 +50,18 @@ export class RecipeService {
         this.recipes[recipeIndex] = updatedRecipe;
         return updatedRecipe;
     }
+
+    deleteRecipe(id: number): Recipe {
+        const recipeIndex = this.recipes.findIndex(recipe => recipe.id === id);
+
+        if (recipeIndex === -1) {
+            throw new NotFoundException(`Recipe with id ${id} not found`);
+        }
+
+        const deletedRecipe = this.recipes[recipeIndex];
+
+        this.recipes.splice(recipeIndex, 1);
+
+        return deletedRecipe;
+    }
 }
