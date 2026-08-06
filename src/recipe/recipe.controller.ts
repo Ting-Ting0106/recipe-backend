@@ -11,34 +11,34 @@ export class RecipeController {
     private readonly logger = new Logger(RecipeController.name);
 
     @Get()
-    getRecipes(): Recipe[] {
+    getRecipes(): Promise<Recipe[]> {
         this.logger.log('getRecipes');
         return this.recipeService.getRecipes();
     }
 
     @Get(':id')
-    getRecipeById(@Param('id') id: string): Recipe {
+    getRecipeById(@Param('id', ParseIntPipe) id: number): Promise<Recipe> {
         this.logger.log(`getRecipeById: ${id}`);
         return this.recipeService.getRecipeById(id);
     }
 
     @Post()
-    createRecipe(@Body() createRecipe: CreateRecipeDto): Recipe {
-        this.logger.log(`createRecipe: ${JSON.stringify(createRecipe)}`);
-        return this.recipeService.createRecipe(createRecipe);
+    createRecipe(@Body() createRecipeDto: CreateRecipeDto): Promise<Recipe> {
+        this.logger.log(`createRecipe: ${JSON.stringify(createRecipeDto)}`);
+        return this.recipeService.createRecipe(createRecipeDto);
     }
 
     @Put(':id')
     updateRecipe(
         @Param('id', ParseIntPipe) id: number,
         @Body() updateRecipeDto: UpdateRecipeDto,
-    ): Recipe {
+    ): Promise<Recipe> {
         this.logger.log(`updateRecipe: ${id}, ${JSON.stringify(updateRecipeDto)}`);
         return this.recipeService.updateRecipe(id, updateRecipeDto);
     }
 
     @Delete(':id')
-    deleteRecipe(@Param('id', ParseIntPipe) id: number): Recipe {
+    deleteRecipe(@Param('id', ParseIntPipe) id: number): Promise<Recipe> {
         this.logger.log(`deleteRecipe: ${id}`);
         return this.recipeService.deleteRecipe(id);
     }

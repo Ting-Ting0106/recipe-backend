@@ -1,67 +1,66 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Recipe } from './recipe.interface';
+import type { Recipe } from './recipe.interface';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class RecipeService {
-    private readonly recipes: Recipe[] = [
-        { id: 1, title: '番茄炒蛋', description: '簡單家常料理' },
-        { id: 2, title: '宮保雞丁', description: '香辣下飯料理' },
-    ];
+    constructor(private readonly prisma: PrismaService) { }
 
-    getRecipes(): Recipe[] {
-        return this.recipes;
+    getRecipes(): Promise<Recipe[]> {
+        return this.prisma.recipe.findMany();
     }
 
-    getRecipeById(id: string): Recipe {
-        const recipe = this.recipes.find(recipe => recipe.id === Number(id));
+    async getRecipeById(id: number): Promise<Recipe> {
+        const recipe = await this.prisma.recipe.findUnique({
+            where: { id },
+        });
+
         if (!recipe) {
             throw new NotFoundException(`Recipe with id ${id} not found`);
         }
         return recipe;
     }
 
-    createRecipe(createRecipeDto: CreateRecipeDto): Recipe {
-        const newRecipe: Recipe = {
-            id: this.recipes.length + 1,
-            title: createRecipeDto.title,
-            description: createRecipeDto.description
-        };
-
-        this.recipes.push(newRecipe);
-
-        return newRecipe;
+    createRecipe(createRecipeDto: CreateRecipeDto): Promise<Recipe> {
+        return this.prisma.recipe.create({
+            data: {
+                title: createRecipeDto.title,
+                description: createRecipeDto.description
+            }
+        });
     }
 
-    updateRecipe(id: number, updateRecipeDto: UpdateRecipeDto): Recipe {
-        const recipeIndex = this.recipes.findIndex(recipe => recipe.id === id);
+    async updateRecipe(id: number, updateRecipeDto: UpdateRecipeDto): Promise<Recipe> {
+        const recipe = await this.prisma.recipe.findUnique({
+            where: { id },
+        });
 
-        if (recipeIndex === -1) {
+        if (!recipe) {
             throw new NotFoundException(`Recipe with id ${id} not found`);
         }
 
-        const updatedRecipe: Recipe = {
-            id,
-            title: updateRecipeDto.title,
-            description: updateRecipeDto.description
-        };
-
-        this.recipes[recipeIndex] = updatedRecipe;
-        return updatedRecipe;
+        return this.prisma.recipe.update({
+            where: { id },
+            data: {
+                title: updateRecipeDto.title,
+                description: updateRecipeDto.description
+            }
+        });
     }
 
-    deleteRecipe(id: number): Recipe {
-        const recipeIndex = this.recipes.findIndex(recipe => recipe.id === id);
+    async deleteRecipe(id: number): Promise<Recipe> {
+        const recipe = await this.prisma.recipe.findUnique({
+            where: { id },
+        });
 
-        if (recipeIndex === -1) {
+        if (!recipe) {
             throw new NotFoundException(`Recipe with id ${id} not found`);
         }
 
-        const deletedRecipe = this.recipes[recipeIndex];
-
-        this.recipes.splice(recipeIndex, 1);
-
-        return deletedRecipe;
+        return this.prisma.recipe.delete({
+            where: { id },
+        });
     }
 }
