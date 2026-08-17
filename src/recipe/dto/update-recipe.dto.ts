@@ -1,13 +1,4 @@
-import { IsOptional, IsString, MaxLength } from "class-validator";
+import { PartialType } from '@nestjs/mapped-types';
+import { CreateRecipeDto } from './create-recipe.dto';
 
-export class UpdateRecipeDto {
-    @IsString()
-    @IsOptional()
-    @MaxLength(100)
-    title!: string;
-
-    @IsString()
-    @IsOptional()
-    @MaxLength(500)
-    description!: string;
-}
+export class UpdateRecipeDto extends PartialType(CreateRecipeDto) {}

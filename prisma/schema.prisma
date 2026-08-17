@@ -14,7 +14,14 @@ datasource db {
 }
 
 model Recipe {
-  id          Int    @id @default(autoincrement())
-  title       String
-  description String
+  id                 Int      @id @default(autoincrement())
+  title              String
+  description        String
+  imageUrl           String
+  servings           Int
+  cookingTimeMinutes Int
+  preparationNotes   String?
+  tips               String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 }
