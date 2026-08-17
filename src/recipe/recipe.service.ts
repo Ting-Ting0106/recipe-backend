@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import type { Recipe } from './recipe.interface';
+import type { Recipe } from '../../generated/prisma/client';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -27,7 +27,11 @@ export class RecipeService {
         return this.prisma.recipe.create({
             data: {
                 title: createRecipeDto.title,
-                description: createRecipeDto.description
+                description: createRecipeDto.description,
+                imageUrl: createRecipeDto.imageUrl,
+                servings: createRecipeDto.servings,
+                cookingTimeMinutes: createRecipeDto.cookingTimeMinutes,
+                difficulty: createRecipeDto.difficulty
             }
         });
     }

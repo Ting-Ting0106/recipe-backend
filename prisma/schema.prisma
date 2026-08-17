@@ -13,8 +13,79 @@ datasource db {
   provider = "postgresql"
 }
 
-model Recipe {
-  id          Int    @id @default(autoincrement())
-  title       String
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model CookingScenario {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  recipes Recipe[]
+}
+
+model MealPeriod {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  recipes Recipe[]
+}
+
+model CookingAppliance {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  recipes Recipe[]
+}
+
+model HealthFeature {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  recipes Recipe[]
+}
+
+model Ingredient {
+  id                Int                @id @default(autoincrement())
+  name              String             @unique
+  recipeIngredients RecipeIngredient[]
+}
+
+model RecipeStep {
+  stepNumber  Int
+  recipeId    Int
   description String
+  imageUrl    String?
+
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([recipeId, stepNumber])
+}
+
+model RecipeIngredient {
+  recipeId     Int
+  ingredientId Int
+  quantity     String
+  unit         String?
+
+  recipe     Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+
+  @@id([recipeId, ingredientId])
+}
+
+model Recipe {
+  id                 Int                @id @default(autoincrement())
+  title              String
+  description        String
+  imageUrl           String
+  servings           Int
+  cookingTimeMinutes Int
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  difficulty         Difficulty
+  cookingScenarios   CookingScenario[]
+  healthFeatures     HealthFeature[]
+  recipeIngredients  RecipeIngredient[]
+  steps              RecipeStep[]
+  mealPeriods        MealPeriod[]
+  cookingApploances  CookingAppliance[]
 }

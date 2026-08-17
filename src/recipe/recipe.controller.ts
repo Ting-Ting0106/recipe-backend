@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Logger, Param, ParseIntPipe, Post, Put, Delete } from '@nestjs/common';
 import { RecipeService } from './recipe.service';
-import type { Recipe } from './recipe.interface';
+import type { Recipe } from '../../generated/prisma/client';
 import { CreateRecipeDto } from './dto/create-recipe.dto';
 import { UpdateRecipeDto } from './dto/update-recipe.dto';
 

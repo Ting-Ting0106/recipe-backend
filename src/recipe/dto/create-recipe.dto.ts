@@ -1,4 +1,12 @@
-import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import {
+    IsEnum,
+    IsInt,
+    IsNotEmpty,
+    IsString,
+    MaxLength,
+    Min,
+} from 'class-validator';
+import { Difficulty } from '../../../generated/prisma/enums';
 
 export class CreateRecipeDto {
     @IsString()
@@ -10,4 +18,19 @@ export class CreateRecipeDto {
     @IsNotEmpty()
     @MaxLength(500)
     description!: string;
+
+    @IsString()
+    @IsNotEmpty()
+    imageUrl!: string;
+
+    @IsInt()
+    @Min(1)
+    servings!: number;
+
+    @IsInt()
+    @Min(1)
+    cookingTimeMinutes!: number;
+
+    @IsEnum(Difficulty)
+    difficulty!: Difficulty;
 }
